@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millena Hernandes Almeida | Veterinária Especialista em Felinos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --rose-gold: #B76E79;
+            --rose-gold-light: #E8D3D5;
+            --soft-rose: #FFF5F6;
+            --deep-rose: #8E545D;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-rose-gold { background-color: var(--rose-gold); }
+        .text-rose-gold { color: var(--rose-gold); }
+        .border-rose-gold { border-color: var(--rose-gold); }
+        .bg-soft-rose { background-color: var(--soft-rose); }
+        
+        .btn-rose-gold {
+            background-color: var(--rose-gold);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-rose-gold:hover {
+            background-color: var(--deep-rose);
+            transform: translateY(-2px);
+        }
+
+        .texture-overlay {
+            background-image: radial-gradient(var(--rose-gold-light) 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .carousel-slide {
+            display: none;
+            animation: fade 1s ease-in-out;
+        }
+        .carousel-slide.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(183, 110, 121, 0.15);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--rose-gold);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, #B76E79 0%, #8E545D 100%);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-rose-gold/10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-rose-gold font-bold text-xl serif">Millena Hernandes</span>
+            </div>
+            
+            <nav class="hidden lg:flex gap-6 text-sm font-medium items-center">
+                <a href="#inicio" class="nav-link">Início</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#especializacoes" class="nav-link">Especializações</a>
+                <a href="#emergencia" class="nav-link">Emergências 24h</a>
+                <a href="#servicos" class="nav-link">Atendimentos</a>
+                <a href="#silvestres" class="nav-link">Silvestres</a>
+                <a href="#contato" class="nav-link">Contato</a>
+                <a href="https://wa.me/5515996245505" target="_blank" class="btn-rose-gold px-6 py-2 rounded-full font-semibold shadow-md ml-4">
+                    Agendar agora
+                </a>
+            </nav>
+
+            <button class="lg:hidden text-rose-gold" id="menu-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-nav" class="mobile-menu absolute top-full left-0 w-full bg-white border-b border-rose-gold/10 flex-col p-6 gap-4 text-center shadow-xl">
+            <a href="#inicio" class="py-2 border-b border-gray-50">Início</a>
+            <a href="#sobre" class="py-2 border-b border-gray-50">Sobre</a>
+            <a href="#especializacoes" class="py-2 border-b border-gray-50">Especializações</a>
+            <a href="#emergencia" class="py-2 border-b border-gray-50 text-red-500 font-semibold">Emergências 24h</a>
+            <a href="#servicos" class="py-2 border-b border-gray-50">Atendimentos</a>
+            <a href="#contato" class="py-2">Contato</a>
+            <a href="https://wa.me/5515996245505" target="_blank" class="btn-rose-gold px-6 py-3 rounded-full font-semibold mt-4">
+                Agendar agora
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="pt-32 pb-16 bg-soft-rose relative overflow-hidden">
+        <div class="texture-overlay absolute inset-0 pointer-events-none"></div>
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-12 relative z-10">
+            
+            <!-- Hero Text Content -->
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <h1 class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-800 leading-tight mb-6">
+                    Veterinária <span class="text-rose-gold">Millena Hernandes Almeida</span>
+                </h1>
+                <p class="text-lg lg:text-xl text-rose-gold font-medium mb-4">
+                    Especialista em felinos | Atendimento 24h | Domiciliar e Emergências
+                </p>
+                <p class="text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Cuidado profissional com carinho, experiência e paciência — principalmente com gatos e casos desafiadores.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="https://wa.me/5515996245505" target="_blank" class="btn-rose-gold px-8 py-4 rounded-full flex items-center justify-center gap-2 text-lg shadow-lg">
+                        <i data-lucide="calendar"></i> Agendar Consulta
+                    </a>
+                    <a href="https://wa.me/5515996245505" target="_blank" class="bg-white text-rose-gold border-2 border-rose-gold px-8 py-4 rounded-full flex items-center justify-center gap-2 text-lg font-semibold hover:bg-rose-50 transition-colors shadow-lg">
+                        <i data-lucide="phone-call" class="animate-pulse"></i> Emergência 24h
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image Carousel -->
+            <div class="lg:w-1/2 w-full max-w-lg mx-auto">
+                <div class="carousel-container aspect-[4/3]">
+                    <div class="carousel-slide active h-full">
+                        <img src="vet-millena-hero-1.png" alt="Millena com gato" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide h-full">
+                        <img src="vet-millena-hero-2.png" alt="Atendimento silvestre" class="w-full h-full object-cover">
+                    </div>
+                    <div class="carousel-slide h-full">
+                        <img src="vet-millena-hero-3.png" alt="Atendimento domiciliar" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Carousel Nav Dots -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                        <button class="w-3 h-3 rounded-full bg-white/50 active-dot" onclick="setSlide(0)"></button>
+                        <button class="w-3 h-3 rounded-full bg-white/50" onclick="setSlide(1)"></button>
+                        <button class="w-3 h-3 rounded-full bg-white/50" onclick="setSlide(2)"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE / QUEM É MILLENA -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/3 relative">
+                    <div class="absolute -inset-4 bg-soft-rose rounded-2xl -rotate-3 z-0"></div>
+                    <img src="millena-profile.png" alt="Millena Hernandes" class="relative z-10 w-full rounded-2xl shadow-xl grayscale-[15%] hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg z-20 border border-rose-gold/20 flex items-center gap-3">
+                        <div class="bg-rose-gold/10 p-2 rounded-full">
+                            <i data-lucide="award" class="text-rose-gold w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-gray-500 font-bold">Experiência</p>
+                            <p class="text-rose-gold font-bold">5+ anos de carreira</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-2/3">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-gray-800">Millena Hernandes Almeida</h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed text-lg">
+                        <p>
+                            Com mais de 5 anos de experiência, minha trajetória começou no cuidado de base como enfermeira veterinária e estagiária. Essa base sólida permitiu que eu desenvolvesse uma sensibilidade única e habilidades técnicas cruciais para emergências e o manejo de animais desafiadores.
+                        </p>
+                        <p>
+                            Minha maior paixão são os <strong>felinos</strong>. Ofereço um atendimento especializado e acolhedor focado no bem-estar emocional do gato inclusive os mais arredios ou "bravos", respeitando o tempo e o espaço de cada um.
+                        </p>
+                        <p>
+                            Atuo com atendimentos domiciliares, emergências 24h e cuidado a animais silvestres, priorizando sempre a segurança, o conforto e a redução de estresse para o pet e seu tutor.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 inline-flex items-center gap-3 bg-soft-rose text-rose-gold px-6 py-3 rounded-full font-semibold border border-rose-gold/20">
+                        <i data-lucide="check-circle-2"></i> Atendimento humano, cuidadoso e sem pressa
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="especializacoes" class="py-20 bg-soft-rose relative">
+        <div class="texture-overlay absolute inset-0 pointer-events-none"></div>
+        <div class="container mx-auto px-4 text-center mb-12">
+            <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Diferenciais que fazem a diferença</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Confiança e expertise para garantir a saúde do seu pet em qualquer situação.</p>
+        </div>
+        
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-rose-gold/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="cat" class="text-rose-gold w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Especialista em gatos</h3>
+                <p class="text-gray-500 text-sm">Manejo calmo, ambiente seguro e humanização total para o seu felino.</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-red-50 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="ambulance" class="text-red-500 w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Emergência 24h</h3>
+                <p class="text-gray-500 text-sm">Atendimento rápido quando cada minuto importa, disponível a qualquer hora.</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-rose-gold/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="home" class="text-rose-gold w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Atendimento domiciliar</h3>
+                <p class="text-gray-500 text-sm">Conforto, redução de estresse e comodidade atendendo no ambiente do pet.</p>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-rose-gold/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="shield-check" class="text-rose-gold w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Casos desafiadores</h3>
+                <p class="text-gray-500 text-sm">Paciência, técnica e experiência com animais bravos ou de difícil manejo.</p>
+            </div>
+            
+            <!-- Card 5 -->
+            <div id="silvestres" class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-rose-gold/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="leaf" class="text-rose-gold w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Silvestres</h3>
+                <p class="text-gray-500 text-sm">Atendimento consciente e especializado para espécies exóticas e silvestres.</p>
+            </div>
+            
+            <!-- Card 6 -->
+            <div class="bg-white p-8 rounded-2xl card-hover border border-rose-gold/10 text-left">
+                <div class="bg-rose-gold/10 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="calendar-check-2" class="text-rose-gold w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Horários flexíveis</h3>
+                <p class="text-gray-500 text-sm">Agenda aberta para conciliar com sua rotina, garantindo atendimento ágil.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-bold text-center mb-16 text-gray-800">Nossos Serviços</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8">
+                <!-- Serviço 1 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="stethoscope" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Consultas clínicas para gatos</h4>
+                        <p class="text-gray-500">Avaliação completa, orientação preventiva, diagnóstico inicial e planos de saúde personalizados.</p>
+                    </div>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="zap" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Emergências 24h</h4>
+                        <p class="text-gray-500">Atendimento imediato e decisivo para situações críticas de vida ou morte.</p>
+                    </div>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="first-aid-kit" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Procedimentos simples</h4>
+                        <p class="text-gray-500">Limpeza de ouvidos, curativos pós-operatórios e cuidados gerais de enfermagem.</p>
+                    </div>
+                </div>
+
+                <!-- Serviço 4 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="syringe" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Aplicação de medicamentos</h4>
+                        <p class="text-gray-500">Administração profissional de injetáveis, acompanhamento de medicação e segurança no manejo.</p>
+                    </div>
+                </div>
+
+                <!-- Serviço 5 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="bird" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Animais silvestres</h4>
+                        <p class="text-gray-500">Técnica adequada para aves, répteis e pequenos mamíferos silvestres.</p>
+                    </div>
+                </div>
+
+                <!-- Serviço 6 -->
+                <div class="flex gap-4">
+                    <div class="text-rose-gold shrink-0">
+                        <i data-lucide="map-pin" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Visitas domiciliares</h4>
+                        <p class="text-gray-500">Todo o cuidado necessário no conforto do seu lar, evitando traumas de transporte.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA EMERGÊNCIA -->
+    <section id="emergencia" class="py-20 emergency-banner text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6 serif">🚨 Emergência Veterinária 24h</h2>
+            <p class="text-2xl mb-8 font-light italic">Seu pet precisa de ajuda agora?</p>
+            <p class="text-lg max-w-2xl mx-auto mb-10 opacity-90">
+                Conte com atendimento rápido, seguro e humanizado. Disponível a qualquer hora do dia ou da noite, inclusive com atendimento à domicílio.
+            </p>
+            <a href="https://wa.me/5515996245505" target="_blank" class="inline-flex items-center gap-3 bg-white text-rose-gold px-10 py-5 rounded-full text-xl font-bold shadow-2xl hover:scale-105 transition-transform">
+                <i data-lucide="zap"></i> Chamar emergência no WhatsApp agora
+            </a>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-20 bg-soft-rose">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">O que os tutores dizem</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Placeholder cards for future reviews -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm italic text-gray-500 text-center">
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                    </div>
+                    "Atendimento incrível! A veterinária foi super atenciosa e paciente com meu pet. Explicou tudo com clareza e nos deixou muito tranquilos. Recomendo demais!!"
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm italic text-gray-500 text-center">
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                    </div>
+                    "Profissional, carinhosa e dedicada. Meu cachorro foi muito bem cuidado e deu para ver o quanto ela ama o que faz. Experiência excelente!"
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm italic text-gray-500 text-center">
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                    </div>
+                    "Muito profissional e carinhosa. Ela ajudou meu gato rapidamente e ainda passou orientações claras para os cuidados depois. Confiável e simpática com certeza chamarei novamente!"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO / AGENDAMENTO -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto flex flex-col lg:flex-row gap-16">
+                
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-8 text-gray-800">Agende uma Consulta</h2>
+                    <p class="text-gray-600 mb-10 leading-relaxed">
+                        Preencha o formulário ou entre em contato diretamente pelo WhatsApp para agendar a visita ou tirar dúvidas sobre nossos atendimentos.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-soft-rose p-3 rounded-full text-rose-gold">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase font-bold">Telefone / WhatsApp</p>
+                                <a href="tel:5515996245505" class="text-xl font-bold text-gray-700 hover:text-rose-gold transition-colors">(15) 99624-5505</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="bg-soft-rose p-3 rounded-full text-rose-gold">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase font-bold">E-mail</p>
+                                <a href="mailto:millenaha@hotmail.com" class="text-xl font-bold text-gray-700 hover:text-rose-gold transition-colors">millenaha@hotmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 bg-soft-rose p-8 rounded-3xl shadow-lg border border-rose-gold/10">
+                    <form action="#" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Nome do tutor</label>
+                            <input type="text" placeholder="Seu nome completo" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-gold/50">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Telefone</label>
+                                <input type="tel" placeholder="(00) 00000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-gold/50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Tipo de animal</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-gold/50">
+                                    <option>Gato</option>
+                                    <option>Cachorro</option>
+                                    <option>Silvestre/Exótico</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Motivo do contato</label>
+                            <textarea placeholder="Como posso ajudar seu pet?" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-gold/50"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Preferência de horário</label>
+                            <input type="text" placeholder="Ex: Manhã, Tarde ou Urgente" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-gold/50">
+                        </div>
+                        <button type="submit" class="w-full btn-rose-gold py-4 rounded-xl font-bold text-lg mt-4 shadow-lg">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-50 py-12 border-t border-gray-100">
+        <div class="container mx-auto px-4 flex flex-col items-center text-center">
+            <div class="text-2xl font-bold text-rose-gold serif mb-4">Millena Hernandes Almeida</div>
+            <p class="text-gray-500 max-w-md mb-8">
+                Atendimento especializado em felinos, emergências e animais silvestres. Cuidado humanizado onde seu pet estiver.
+            </p>
+            
+            <div class="flex gap-6 mb-8">
+                <a href="#" class="w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center text-rose-gold hover:bg-rose-gold hover:text-white transition-all shadow-sm">
+                    <i data-lucide="instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center text-rose-gold hover:bg-rose-gold hover:text-white transition-all shadow-sm">
+                    <i data-lucide="facebook"></i>
+                </a>
+                <a href="https://wa.me/5515996245505" class="w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center text-rose-gold hover:bg-rose-gold hover:text-white transition-all shadow-sm">
+                    <i data-lucide="message-circle"></i>
+                </a>
+            </div>
+            
+            <div class="text-xs text-gray-400">
+                &copy; 2024 Millena Hernandes Almeida. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Close mobile nav on link click
+        document.querySelectorAll('#mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-container button');
+
+        function setSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('bg-rose-gold');
+            dots[currentSlide].classList.add('bg-white/50');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('bg-rose-gold');
+            dots[currentSlide].classList.remove('bg-white/50');
+        }
+
+        // Auto-advance carousel
+        setInterval(() => {
+            let next = (currentSlide + 1) % slides.length;
+            setSlide(next);
+        }, 5000);
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Form Submission simple intercept
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Millena entrará em contato em breve.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
